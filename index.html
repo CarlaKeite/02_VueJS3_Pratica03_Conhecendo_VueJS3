@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>v-if - Mostrar/Ocultar</title>
+  <script src="https://unpkg.com/vue@3"></script>
+</head>
+<body>
+  <div id="app">
+    <button @click="mostrar = !mostrar">
+      {{ mostrar ? 'Ocultar mensagem' : 'Mostrar mensagem' }}
+    </button>
+
+    <p v-if="mostrar">Esta é uma mensagem secreta do Vue.js 😄</p>
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          mostrar: false
+        }
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>
